@@ -1,0 +1,9 @@
+<div class="actors-container">
+  <h1>Наши актёры</h1>
+  <div class="actor-grid">
+    <div *ngFor="let actor of actors" class="actor-card" [routerLink]="['/actors', actor.id]">
+      <img [src]="actor.image" [alt]="actor.name">
+      <h3>{{ actor.name }}</h3>
+    </div>
+  </div>
+</div>

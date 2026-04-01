@@ -1,0 +1,9 @@
+<div class="musicals-container">
+  <h1>Наши мюзиклы</h1>
+  <div class="musical-grid">
+    <div *ngFor="let musical of musicals" class="musical-card" [routerLink]="['/musicals', musical.id]">
+      <img [src]="musical.image" [alt]="musical.title">
+      <h3>{{ musical.title }}</h3>
+    </div>
+  </div>
+</div>

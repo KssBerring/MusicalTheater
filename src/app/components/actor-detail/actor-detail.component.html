@@ -1,0 +1,17 @@
+<div class="actor-detail" *ngIf="actor">
+  <div class="actor-header">
+    <img [src]="actor.image" [alt]="actor.name">
+    <div class="actor-info">
+      <h1>{{ actor.name }}</h1>
+      <p class="bio">{{ actor.bio }}</p>
+      <div class="social-links">
+        <a [href]="'https://instagram.com/' + actor.socialMedia.instagram" target="_blank">
+          Instagram: {{ actor.socialMedia.instagram }}
+        </a>
+        <a [href]="'https://vk.com/' + actor.socialMedia.VK" target="_blank">
+          VK: {{ actor.socialMedia.VK }}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

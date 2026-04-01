@@ -1,0 +1,60 @@
+<div class="musical-detail" *ngIf="musical">
+  <h1>{{ musical.title }}</h1>
+  <div class="musical-content">
+    <img [src]="musical.image" [alt]="musical.title">
+    <div class="description">
+      <p>{{ musical.description }}</p>
+    </div>
+  </div>
+
+  <section class="schedule">
+    <h2>Афиша</h2>
+    <div class="schedule-grid">
+      <div *ngFor="let show of musical.schedule" class="show-card">
+        <p class="date">{{ show.date | date }}</p>
+        <p class="time">{{ show.time }}</p>
+        <p class="price">{{ show.price | currency }}</p>
+        <p class="available-tickets">Доступно билетов: {{ show.availableTickets }}</p>
+        <button 
+          class="btn-buy" 
+          [disabled]="!isLoggedIn || show.availableTickets <= 0"
+          (click)="buyTicket(show)">
+          Купить билет
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="comments">
+    <h2>Комментарии</h2>
+    <div *ngIf="!isLoggedIn" class="login-prompt">
+      Пожалуйста, <a routerLink="/login">войтите в аккаунт</a> или <a routerLink="/register">зарегистрируйтесь</a>, чтобы написать комментарий
+    </div>
+
+    <form *ngIf="isLoggedIn" [formGroup]="commentForm" (ngSubmit)="submitComment()">
+      <div class="form-group">
+        <label for="rating">Оценка</label>
+        <select id="rating" formControlName="rating">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="comment">Комментарий</label>
+        <textarea id="comment" formControlName="comment" rows="4"></textarea>
+      </div>
+      <button type="submit" [disabled]="commentForm.invalid">Отправить</button>
+    </form>
+
+    <div class="comments-list">
+      <div *ngFor="let comment of comments" class="comment">
+        <div class="rating">Оценка: {{ comment.rating }}/5</div>
+        <p>{{ comment.comment }}</p>
+        <small>{{ comment.date | date }}</small>
+      </div>
+    </div>
+  </section>
+</div>
